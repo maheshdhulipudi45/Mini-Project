@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>User Dashboard</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+
+
+
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ================= BASE FIXES ================= */
+body {
+  overflow-x: hidden;
+}
+
+/* ================= MOBILE (≤480px) ================= */
+@media (max-width: 480px) {
+
+  nav {
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  nav h1 {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  nav button {
+    width: 100%;
+    padding: 10px;
+  }
+
+  h1.text-3xl {
+    font-size: 20px;
+    line-height: 1.3;
+    padding: 0 12px;
+  }
+
+  p {
+    font-size: 13px;
+    padding: 0 14px;
+  }
+
+  /* Feature cards → vertical */
+  .flex.items-center.gap-6.h-\[400px\] {
+    flex-direction: column;
+    height: auto;
+    gap: 20px;
+    padding: 0 14px;
+  }
+
+  .flex-grow.w-56.h-\[400px\] {
+    width: 100% !important;
+    height: 220px;
+  }
+
+  /* Disable hover expand on mobile */
+  .group:hover {
+    width: 100% !important;
+  }
+
+  /* Activity grid */
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ================= LARGE MOBILE / SMALL TABLET (481px–640px) ================= */
+@media (min-width: 481px) and (max-width: 640px) {
+
+  h1.text-3xl {
+    font-size: 22px;
+  }
+
+  .flex.items-center.gap-6.h-\[400px\] {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .flex-grow.w-56.h-\[400px\] {
+    width: 100% !important;
+    height: 260px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ================= TABLET (641px–900px) ================= */
+@media (min-width: 641px) and (max-width: 900px) {
+
+  nav {
+    padding: 16px 24px;
+  }
+
+  h1.text-3xl {
+    font-size: 26px;
+  }
+
+  .flex.items-center.gap-6.h-\[400px\] {
+    height: auto;
+    padding: 0 20px;
+  }
+
+  .flex-grow.w-56.h-\[400px\] {
+    height: 300px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* ================= SMALL LAPTOP (901px–1200px) ================= */
+@media (min-width: 901px) and (max-width: 1200px) {
+
+  h1.text-3xl {
+    font-size: 28px;
+  }
+
+  .flex-grow.w-56.h-\[400px\] {
+    height: 340px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+/* ================= LARGE SCREENS (≥1201px) ================= */
+@media (min-width: 1201px) {
+
+  .flex-grow.w-56.h-\[400px\] {
+    height: 400px;
+  }
+}
+</style>
+
+</head>
+
+<body class="bg-gray-50">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="flex items-center justify-between px-6 md:px-16 lg:px-24 py-4 border-b bg-white">
+  <h1 class="text-lg font-semibold text-indigo-600">
+    User Dashboard
+  </h1>
+
+  <button onclick="logout()"
+    class="px-6 py-2 bg-red-500 hover:bg-red-600 text-white rounded-full">
+    Logout
+  </button>
+</nav>
+
+<!-- ================= HEADER ================= -->
+<h1 class="text-3xl font-semibold text-center mt-10">
+  Welcome to Your Personal Dashboard
+</h1>
+<p class="text-sm text-slate-500 text-center mt-2 max-w-lg mx-auto">
+  Manage your profile, security, and activity in one place.
+</p>
+
+<!-- ================= FEATURE CARDS ================= -->
+<div class="flex items-center gap-6 h-[400px] w-full max-w-5xl mt-10 mx-auto">
+
+  <!-- CARD 1 -->
+  <div class="relative group flex-grow transition-all w-56 h-[400px] duration-500 hover:w-full">
+    <img class="h-full w-full object-cover"
+      src="https://images.unsplash.com/photo-1543269865-0a740d43b90c?q=80&w=800&h=400&auto=format&fit=crop">
+    <div class="absolute inset-0 flex flex-col justify-end p-10 text-white bg-black/60 opacity-0 group-hover:opacity-100 transition">
+      <h1 class="text-3xl">Profile Management</h1>
+      <p class="text-sm">
+        View and update your personal information securely.
+      </p>
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="relative group flex-grow transition-all w-56 h-[400px] duration-500 hover:w-full">
+    <img class="h-full w-full object-cover"
+      src="https://images.unsplash.com/photo-1714976326351-0ecf0244f0fc?q=80&w=800&h=400&auto=format&fit=crop">
+    <div class="absolute inset-0 flex flex-col justify-end p-10 text-white bg-black/60 opacity-0 group-hover:opacity-100 transition">
+      <h1 class="text-3xl">Login Activity</h1>
+      <p class="text-sm">
+        Track your recent login sessions and activity history.
+      </p>
+    </div>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="relative group flex-grow transition-all w-56 h-[400px] duration-500 hover:w-full">
+    <img class="h-full w-full object-cover"
+      src="https://images.unsplash.com/photo-1736220690062-79e12ca75262?q=80&w=800&h=400&auto=format&fit=crop">
+    <div class="absolute inset-0 flex flex-col justify-end p-10 text-white bg-black/60 opacity-0 group-hover:opacity-100 transition">
+      <h1 class="text-3xl">Security Settings</h1>
+      <p class="text-sm">
+        Manage password and authentication preferences.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= ACTIVITY SECTION ================= -->
+<div class="p-6 mt-16">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl font-bold text-slate-900 mb-8">
+      Account Activity Overview
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="bg-gray-100 rounded-md p-6">
+        <h3 class="font-semibold">Recent Login</h3>
+        <p class="text-sm text-gray-600">Today at 10:32 AM</p>
+      </div>
+
+      <div class="bg-gray-100 rounded-md p-6">
+        <h3 class="font-semibold">Account Status</h3>
+        <p class="text-sm text-green-600">Active & Verified</p>
+      </div>
+
+      <div class="bg-gray-100 rounded-md p-6">
+        <h3 class="font-semibold">Security Level</h3>
+        <p class="text-sm text-indigo-600">Strong Password Enabled</p>
+      </div>
+
+      <div class="bg-gray-100 rounded-md p-6">
+        <h3 class="font-semibold">Session Time</h3>
+        <p class="text-sm text-gray-600">25 Minutes</p>
+      </div>
+
+      <div class="bg-gray-100 rounded-md p-6">
+        <h3 class="font-semibold">Last Password Change</h3>
+        <p class="text-sm text-gray-600">15 Days Ago</p>
+      </div>
+
+      <div class="bg-gray-100 rounded-md p-6">
+        <h3 class="font-semibold">Profile Completion</h3>
+        <p class="text-sm text-indigo-600">85% Completed</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="w-full bg-gradient-to-b from-[#F1EAFF] to-[#FFFFFF] text-gray-800 mt-16">
+  <div class="max-w-7xl mx-auto px-6 py-16 text-center">
+    <p class="text-sm">
+      Secure User Dashboard Project using Node.js, Express, MongoDB & JWT
+    </p>
+  </div>
+</footer>
+
+<!-- ================= JS ================= -->
+<script>
+  // 🔐 Protect Dashboard
+  const token = localStorage.getItem("token");
+  if (!token) {
+    window.location.href = "login.html";
+  }
+
+  // 🚪 Logout
+  function logout() {
+    localStorage.removeItem("token");
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>

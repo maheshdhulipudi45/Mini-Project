@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>User Register</title>
+</head>
+
+<body>
+  <div class="flex items-center justify-center h-screen">
+    <form id="registerForm"
+      class="bg-white rounded-lg shadow-xl text-sm text-gray-500 border border-gray-200 p-8 py-12 w-80 sm:w-[352px]">
+
+      <p class="text-2xl font-medium text-center mb-4">
+        <span class="text-indigo-500">User</span> Register
+      </p>
+
+      <div class="mt-4">
+        <label class="block">Name</label>
+        <input id="name" type="text" required
+          class="border border-gray-200 rounded w-full p-2 mt-1 outline-indigo-500">
+      </div>
+
+      <div class="mt-4">
+        <label class="block">Email</label>
+        <input id="email" type="email" required
+          class="border border-gray-200 rounded w-full p-2 mt-1 outline-indigo-500">
+      </div>
+
+      <div class="mt-4">
+        <label class="block">Password</label>
+        <input id="password" type="password" required
+          class="border border-gray-200 rounded w-full p-2 mt-1 outline-indigo-500">
+      </div>
+
+      <p class="mt-4">
+        Already have an account?
+        <a href="../index.html" class="text-indigo-500">Login</a>
+      </p>
+
+      <p id="msg" class="text-center mt-2"></p>
+
+      <button type="submit"
+        class="bg-indigo-500 hover:bg-indigo-600 transition-all text-white w-full py-2 rounded-md mt-4">
+        Register
+      </button>
+    </form>
+  </div>
+
+  <!-- JS -->
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const msg = document.getElementById("msg");
+
+      try {
+        const res = await fetch("http://localhost:5000/api/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password })
+        });
+
+        const data = await res.json();
+
+        if (res.status === 201 || data.success) {
+          msg.className = "text-green-500 text-center mt-2";
+          msg.innerText = "Registration successful! Redirecting...";
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 1500);
+        } else {
+          msg.className = "text-red-500 text-center mt-2";
+          msg.innerText = data.msg || "Registration failed";
+        }
+      } catch (err) {
+        msg.className = "text-red-500 text-center mt-2";
+        msg.innerText = "Server error";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>User Login</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+* {
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* ================= MOBILE (<=480px) ================= */
+@media (max-width: 480px) {
+
+  nav {
+    flex-direction: row;
+    padding: 12px 16px;
+  }
+
+  nav img {
+    height: 32px;
+  }
+
+  h1, p {
+    text-align: center;
+  }
+
+  .h-screen {
+    height: auto;
+    padding: 40px 0;
+  }
+
+  form {
+    width: 90% !important;
+  }
+
+  footer {
+    padding: 40px 16px;
+    text-align: center;
+  }
+}
+
+/* ================= SMALL TABLET (481px–640px) ================= */
+@media (min-width: 481px) and (max-width: 640px) {
+
+  .h-screen {
+    height: auto;
+    padding: 50px 0;
+  }
+
+  form {
+    width: 360px !important;
+  }
+}
+
+/* ================= TABLET (641px–900px) ================= */
+@media (min-width: 641px) and (max-width: 900px) {
+
+  nav {
+    padding: 16px 24px;
+  }
+
+  form {
+    width: 380px;
+  }
+}
+
+/* ================= LARGE SCREENS ================= */
+@media (min-width: 1200px) {
+  form {
+    width: 380px;
+  }
+}
+</style>
+<script>
+  // ✅ MOBILE MENU TOGGLE
+  const toggleBtn = document.getElementById("menu-toggle");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  toggleBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+    mobileMenu.classList.toggle("flex");
+  });
+</script>
+
+
+</head>
+
+<body>
+<!-- ================= NAVBAR ================= -->
+<nav class="flex items-center justify-between px-6 md:px-16 lg:px-24 xl:px-32 py-4 border-b border-gray-300 bg-white relative">
+  <a href="#">
+    <img class="h-9"
+      src="https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/dummyLogo/dummyLogoColored.svg"
+      alt="logo">
+  </a>
+
+  <button aria-label="Menu" id="menu-toggle" class="sm:hidden">
+    <svg width="21" height="15" viewBox="0 0 21 15" fill="none">
+      <rect width="21" height="1.5" rx=".75" fill="#426287"/>
+      <rect x="8" y="6" width="13" height="1.5" rx=".75" fill="#426287"/>
+      <rect x="6" y="13" width="15" height="1.5" rx=".75" fill="#426287"/>
+    </svg>
+  </button>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu"
+    class="hidden absolute top-[60px] left-0 w-full bg-white shadow-md py-4 flex-col gap-2 px-5 text-sm sm:hidden">
+    <a href="#" class="block">Home</a>
+    <a href="#" class="block">About</a>
+    <a href="#" class="block">Contact</a>
+    <a id="mobileAuthBtn"
+      href="../Frontend/index.html"
+      class="px-6 py-2 mt-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-full text-center">
+      Register
+    </a>
+  </div>
+
+  <!-- DESKTOP MENU -->
+  <div class="hidden sm:flex items-center gap-8">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+
+    <a id="authBtn"
+      href="../Frontend/index.html"
+      class="px-8 py-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-full">
+      Register
+    </a>
+  </div>
+</nav>
+
+  
+  <div class="flex items-center justify-center h-screen">
+    <!-- ✅ added id -->
+    <form id="loginForm"
+      class="bg-white rounded-lg shadow-xl text-sm text-gray-500 border border-gray-200 p-8 py-12 w-80 sm:w-[352px]">
+
+      <p class="text-2xl font-medium text-center">
+        <span class="text-indigo-500">User</span> Login
+      </p>
+
+      <div class="mt-4">
+        <label class="block">Email</label>
+        <!-- ✅ added id -->
+        <input id="email" type="email" placeholder="type here" required
+          class="border border-gray-200 rounded w-full p-2 mt-1 outline-indigo-500">
+      </div>
+
+      <div class="mt-4">
+        <label class="block">Password</label>
+        <!-- ✅ added id -->
+        <input id="password" type="password" placeholder="type here" required
+          class="border border-gray-200 rounded w-full p-2 mt-1 outline-indigo-500">
+      </div>
+
+      <p class="mt-4">
+        Create an account?
+        <a href="../Frontend/index.html" class="text-indigo-500">Click here</a>
+      </p>
+
+      <!-- error / success msg -->
+      <p id="msg" class="text-center mt-2"></p>
+
+      <button type="submit"
+        class="bg-indigo-500 hover:bg-indigo-600 transition-all text-white w-full py-2 rounded-md mt-4 cursor-pointer">
+        Login
+      </button>
+    </form>
+  </div>
+
+  <!-- ✅ LOGIN API CONNECT -->
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const msg = document.getElementById("msg");
+
+      try {
+        const res = await fetch("http://localhost:4500/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (data.token) {
+          // ✅ store token
+          localStorage.setItem("token", data.token);
+
+          // ✅ redirect to dashboard
+          window.location.href = "dashboard.html";
+        } else {
+          msg.className = "text-red-500 text-center mt-2";
+          msg.innerText = data.msg || "Invalid email or password";
+        }
+      } catch (err) {
+        msg.className = "text-red-500 text-center mt-2";
+        msg.innerText = "Server error";
+      }
+    });
+  </script>
+
+ <!-- ================= FOOTER ================= -->
+<footer class="w-full bg-gradient-to-b from-[#F1EAFF] to-[#FFFFFF] text-gray-800">
+  <div class="max-w-7xl mx-auto px-6 py-16 flex flex-col items-center">
+    <img class="h-11 mb-4"
+        src="https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/dummyLogo/dummyLogoColored.svg"
+      alt="logo">
+    <p class="text-center max-w-xl text-sm">
+     Secure User Authentication & Dashboard System using MERN Stack
+    </p>
+  </div>
+</footer>
+
+
+</body>
+</html>

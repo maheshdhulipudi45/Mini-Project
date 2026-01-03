@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>User Registration</title>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="flex items-center justify-between px-6 md:px-16 lg:px-24 xl:px-32 py-4 border-b border-gray-300 bg-white relative">
+  <a href="#">
+    <img class="h-9"
+      src="https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/dummyLogo/dummyLogoColored.svg"
+      alt="logo">
+  </a>
+
+  <button aria-label="Menu" id="menu-toggle" class="sm:hidden">
+    <svg width="21" height="15" viewBox="0 0 21 15" fill="none">
+      <rect width="21" height="1.5" rx=".75" fill="#426287"/>
+      <rect x="8" y="6" width="13" height="1.5" rx=".75" fill="#426287"/>
+      <rect x="6" y="13" width="15" height="1.5" rx=".75" fill="#426287"/>
+    </svg>
+  </button>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu"
+    class="hidden absolute top-[60px] left-0 w-full bg-white shadow-md py-4 flex-col gap-2 px-5 text-sm sm:hidden">
+    <a href="#" class="block">Home</a>
+    <a href="#" class="block">Features</a>
+    <a href="#" class="block">Security</a>
+    <a id="mobileAuthBtn"
+      href="../Frontend/login.html"
+      class="px-6 py-2 mt-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-full text-center">
+      Login
+    </a>
+  </div>
+
+  <!-- DESKTOP MENU -->
+  <div class="hidden sm:flex items-center gap-8">
+    <a href="#">Home</a>
+    <a href="#">Features</a>
+    <a href="#">Security</a>
+    <a id="authBtn"
+      href="../Frontend/login.html"
+      class="px-8 py-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-full">
+      Login
+    </a>
+  </div>
+</nav>
+
+<!-- ================= REGISTER FORM ================= -->
+<div class="flex items-center justify-center h-screen">
+  <form id="registerForm"
+    class="bg-white rounded-lg shadow-xl text-sm text-gray-500 border border-gray-200 p-8 py-12 w-80 sm:w-[352px]">
+
+    <p class="text-2xl font-medium text-center mb-4">
+      <span class="text-indigo-500">Create</span> Account
+    </p>
+
+    <div class="mt-4">
+      <label class="block">Full Name</label>
+      <input id="name" type="text" required
+        class="border border-gray-200 rounded w-full p-2 mt-1 outline-indigo-500">
+    </div>
+
+    <div class="mt-4">
+      <label class="block">Email Address</label>
+      <input id="email" type="email" required
+        class="border border-gray-200 rounded w-full p-2 mt-1 outline-indigo-500">
+    </div>
+
+    <div class="mt-4">
+      <label class="block">Password</label>
+      <input id="password" type="password" required
+        class="border border-gray-200 rounded w-full p-2 mt-1 outline-indigo-500">
+    </div>
+
+    <p class="mt-4 text-center">
+      Already registered?
+      <a href="../Frontend/login.html" class="text-indigo-500">Login here</a>
+    </p>
+
+    <p id="msg" class="text-center mt-2"></p>
+
+    <button type="submit"
+      class="bg-indigo-500 hover:bg-indigo-600 transition-all text-white w-full py-2 rounded-md mt-4">
+      Register
+    </button>
+  </form>
+</div>
+
+<!-- ================= FEATURE CARDS (CONTENT CHANGED) ================= -->
+<div class="flex flex-wrap items-center justify-center gap-6 pt-14 pb-11">
+
+  <div class="text-sm w-80 border border-gray-200 pb-6 rounded-lg bg-white shadow-[0px_4px_15px_0px] shadow-black/5">
+    <div class="flex flex-col items-center px-5 py-4 relative">
+      <img class="h-24 w-24 absolute -top-14 rounded-full"
+        src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200">
+      <div class="pt-8 text-center">
+        <h1 class="text-lg font-medium text-gray-800">Profile Management</h1>
+        <p class="text-gray-800/80">User Dashboard Module</p>
+      </div>
+    </div>
+    <p class="text-gray-500 px-6 text-center">
+      Users can view and update their personal details securely inside the dashboard.
+    </p>
+  </div>
+
+  <div class="text-sm w-80 border border-gray-200 pb-6 rounded-lg bg-white shadow-[0px_4px_15px_0px] shadow-black/5">
+    <div class="flex flex-col items-center px-5 py-4 relative">
+      <img class="h-24 w-24 absolute -top-14 rounded-full"
+        src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200">
+      <div class="pt-8 text-center">
+        <h1 class="text-lg font-medium text-gray-800">Secure Login</h1>
+        <p class="text-gray-800/80">JWT Authentication</p>
+      </div>
+    </div>
+    <p class="text-gray-500 px-6 text-center">
+      Authentication is handled using JSON Web Tokens for enhanced security.
+    </p>
+  </div>
+
+  <div class="text-sm w-80 border border-gray-200 pb-6 rounded-lg bg-white shadow-[0px_4px_15px_0px] shadow-black/5">
+    <div class="flex flex-col items-center px-5 py-4 relative">
+      <img class="h-24 w-24 absolute -top-14 rounded-full"
+        src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200">
+      <div class="pt-8 text-center">
+        <h1 class="text-lg font-medium text-gray-800">Session Control</h1>
+        <p class="text-gray-800/80">Token-Based Access</p>
+      </div>
+    </div>
+    <p class="text-gray-500 px-6 text-center">
+      Unauthorized users are restricted from accessing protected dashboard routes.
+    </p>
+  </div>
+
+</div>
+
+<!-- ================= COMPANIES SECTION (CONTENT UPDATED) ================= -->
+<h3 class="text-lg text-gray-800 text-center">
+  Technologies used to build this secure dashboard system
+</h3>
+
+<div class="grid grid-cols-2 gap-4 md:grid-cols-5 pb-11 mt-12 max-md:px-4 max-w-5xl mx-auto text-center">
+  <div class="border rounded-lg p-5">HTML</div>
+  <div class="border rounded-lg p-5">Tailwind CSS</div>
+  <div class="border rounded-lg p-5">JavaScript</div>
+  <div class="border rounded-lg p-5">Node.js</div>
+  <div class="border rounded-lg p-5">MongoDB</div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="w-full bg-gradient-to-b from-[#F1EAFF] to-[#FFFFFF] text-gray-800">
+  <div class="max-w-7xl mx-auto px-6 py-16 flex flex-col items-center">
+    <img class="h-11 mb-4"
+      src="https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/dummyLogo/dummyLogoColored.svg">
+    <p class="text-center max-w-xl text-sm">
+      Secure User Authentication & Dashboard System using MERN Stack
+    </p>
+  </div>
+</footer>
+
+<!-- ================= JS ================= -->
+<script>
+  document.getElementById("menu-toggle").addEventListener("click", () => {
+    const menu = document.getElementById("mobile-menu");
+    menu.classList.toggle("hidden");
+    menu.classList.toggle("flex");
+  });
+
+  const token = localStorage.getItem("token");
+  const authBtn = document.getElementById("authBtn");
+  const mobileAuthBtn = document.getElementById("mobileAuthBtn");
+
+  if (token) {
+    authBtn.innerText = "Logout";
+    mobileAuthBtn.innerText = "Logout";
+    authBtn.onclick = logout;
+    mobileAuthBtn.onclick = logout;
+  }
+
+  function logout(e) {
+    e.preventDefault();
+    localStorage.removeItem("token");
+    window.location.href = "login.html";
+  }
+
+  document.getElementById("registerForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById("msg");
+
+    try {
+      const res = await fetch("http://localhost:4500/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.value,
+          email: email.value,
+          password: password.value
+        })
+      });
+
+      const data = await res.json();
+
+      if (res.status === 201) {
+        msg.className = "text-green-500 mt-2";
+        msg.innerText = "Registration successful! Redirecting...";
+        setTimeout(() => window.location.href = "login.html", 1000);
+      } else {
+        msg.className = "text-red-500 mt-2";
+        msg.innerText = data.msg || "Registration failed";
+      }
+    } catch {
+      msg.className = "text-red-500 mt-2";
+      msg.innerText = "Server error";
+    }
+  });
+</script>
+
+</body>
+</html>
