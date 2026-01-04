@@ -185,7 +185,8 @@ body {
       const msg = document.getElementById("msg");
 
       try {
-        const res = await fetch("http://localhost:4500/api/login", {
+        //localhost:4500
+        const res = await fetch("http://mini-project-1-r22g.onrender.com/api/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, password })
