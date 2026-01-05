@@ -116,7 +116,7 @@ body {
     <a href="#" class="block">About</a>
     <a href="#" class="block">Contact</a>
     <a id="mobileAuthBtn"
-      href="../Frontend/index.html"
+      href="./index.html"
       class="px-6 py-2 mt-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-full text-center">
       Register
     </a>
@@ -129,7 +129,7 @@ body {
     <a href="#">Contact</a>
 
     <a id="authBtn"
-      href="../Frontend/index.html"
+      href="./index.html"
       class="px-8 py-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-full">
       Register
     </a>
@@ -162,7 +162,7 @@ body {
 
       <p class="mt-4">
         Create an account?
-        <a href="../Frontend/index.html" class="text-indigo-500">Click here</a>
+        <a href="./index.html" class="text-indigo-500">Click here</a>
       </p>
 
       <!-- error / success msg -->
@@ -186,7 +186,7 @@ body {
 
       try {
         //localhost:4500
-        const res = await fetch("http://mini-project-1-r22g.onrender.com/api/login", {
+        const res = await fetch("https://mini-project-1-r22g.onrender.com/api/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, password })

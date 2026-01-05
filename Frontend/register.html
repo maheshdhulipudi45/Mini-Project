@@ -36,7 +36,7 @@
 
       <p class="mt-4">
         Already have an account?
-        <a href="../index.html" class="text-indigo-500">Login</a>
+        <a href="./index.html" class="text-indigo-500">Login</a>
       </p>
 
       <p id="msg" class="text-center mt-2"></p>
@@ -59,7 +59,7 @@
       const msg = document.getElementById("msg");
 
       try {
-        const res = await fetch("http://mini-project-1-r22g.onrender.com/api/register", {
+        const res = await fetch("https://mini-project-1-r22g.onrender.com/api/register", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name, email, password })

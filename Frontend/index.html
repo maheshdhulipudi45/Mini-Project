@@ -31,7 +31,7 @@
     <a href="#" class="block">Features</a>
     <a href="#" class="block">Security</a>
     <a id="mobileAuthBtn"
-      href="../Frontend/login.html"
+      href="./login.html"
       class="px-6 py-2 mt-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-full text-center">
       Login
     </a>
@@ -43,7 +43,7 @@
     <a href="#">Features</a>
     <a href="#">Security</a>
     <a id="authBtn"
-      href="../Frontend/login.html"
+      href="./login.html"
       class="px-8 py-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-full">
       Login
     </a>
@@ -79,7 +79,7 @@
 
     <p class="mt-4 text-center">
       Already registered?
-      <a href="../Frontend/login.html" class="text-indigo-500">Login here</a>
+      <a href="./login.html" class="text-indigo-500">Login here</a>
     </p>
 
     <p id="msg" class="text-center mt-2"></p>
@@ -192,7 +192,7 @@
     const msg = document.getElementById("msg");
 
     try {
-      const res = await fetch("http://mini-project-1-r22g.onrender.com/api/register", {
+      const res = await fetch("https://mini-project-1-r22g.onrender.com/api/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -206,7 +206,7 @@
 
       if (res.status === 201) {
         msg.className = "text-green-500 mt-2";
-        msg.innerText = "Registration successful! Redirecting...";
+        msg.innerText = "Registration successful!";
         setTimeout(() => window.location.href = "login.html", 1000);
       } else {
         msg.className = "text-red-500 mt-2";
